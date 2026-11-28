@@ -4,6 +4,7 @@ This deliberately small rule engine groups equivalent English and Hinglish
 phrasing into ideas. Its concept catalogue can later be replaced by an LLM
 adapter while keeping the /analyze response contract stable.
 """
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -13,9 +14,22 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="What Got Lost? API", version="0.2.0")
+default_frontend_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+]
+frontend_origins = [
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
+if not frontend_origins:
+    frontend_origins = default_frontend_origins
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173"],
+    allow_origins=frontend_origins,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
