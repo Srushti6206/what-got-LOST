@@ -374,3 +374,13 @@ Students can understand a technical concept in one language yet struggle to expr
 What Got Lost? explores this gap by helping students identify which ideas survive the transition from Hindi/Hinglish to English, understand what needs improvement, and practise communicating those ideas with confidence.
 
 **The goal isn't to make students sound different. It's to help them communicate what they already know.**
+
+## 🔗 Project Links
+
+| Resource | Link |
+|---|---|
+| **Live Application** | https://what-got-lost.vercel.app/ |
+| **Demo Video** | https://www.youtube.com/watch?v=mGr4ufXSv_k |
+| **GitHub Repository** | https://github.com/Srushti6206/what-got-LOST |
+
+
